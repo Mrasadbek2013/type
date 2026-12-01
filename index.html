@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MonkeyType Clone — Tez Yozish Testi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Lexend+Deca:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo" onclick="resetTest()">
+        <svg viewBox="0 0 24 24"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+        monkeytype<span>uz</span>
+      </div>
+
+      <div class="config-bar">
+        <div class="config-group" id="lang-group">
+          <button class="config-btn active" data-lang="uz">o'zbekcha</button>
+          <button class="config-btn" data-lang="en">english</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="config-group" id="extra-group">
+          <button class="config-btn" id="toggle-punct">@ tinish belgilari</button>
+          <button class="config-btn" id="toggle-num"># raqamlar</button>
+          <button class="config-btn active" id="toggle-sound">🔊 ovoz</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="config-group" id="mode-group">
+          <button class="config-btn active" data-mode="time">vaqt</button>
+          <button class="config-btn" data-mode="words">so'zlar</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="config-group" id="amount-group">
+          <button class="config-btn" data-amount="15">15</button>
+          <button class="config-btn active" data-amount="30">30</button>
+          <button class="config-btn" data-amount="60">60</button>
+          <button class="config-btn" data-amount="120">120</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Yozish maydoni -->
+    <main id="typing-screen">
+      <div class="live-stats">
+        <span id="timer-display">30</span>
+        <span id="live-wpm"></span>
+      </div>
+
+      <div class="words-wrapper" id="words-wrapper" onclick="focusInput()">
+        <div id="caret"></div>
+        <div class="words" id="words"></div>
+        <div class="blur-overlay">Yozishni davom ettirish uchun bosing</div>
+      </div>
+
+      <input type="text" id="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+
+      <div class="restart-wrap">
+        <button class="restart-btn" id="restart-btn" onclick="resetTest()" title="Qayta boshlash (Esc)">
+          ↻ Qayta boshlash
+        </button>
+      </div>
+    </main>
+
+    <!-- Natijalar oynasi -->
+    <section class="results-screen" id="results-screen">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">wpm (so'z/daq)</div>
+          <div class="stat-value" id="res-wpm">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">aniqlik (acc)</div>
+          <div class="stat-value" id="res-acc">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">xom wpm (raw)</div>
+          <div class="stat-value secondary" id="res-raw">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">belgilar (to'g'ri/xato)</div>
+          <div class="stat-value secondary" id="res-chars">0/0</div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="wpm-chart"></canvas>
+      </div>
+
+      <div class="restart-wrap">
+        <button class="restart-btn" onclick="resetTest()">
+          ↻ Keyingi test (Esc)
+        </button>
+      </div>
+    </section>
+  </div>
+    
+    <style>
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .card {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #17324d;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .animal-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        #animal {
+            font-size: 48px;
+        }
+
+        #speedName, #speedValue {
+            margin-top: 10px;
+        }
+    </style>
+    <script src="./script.js"></script>
+  <footer>
+    <div>
+      <span class="key-hint">Esc</span> — qayta boshlash, 
